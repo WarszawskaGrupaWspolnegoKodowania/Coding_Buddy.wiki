@@ -20,11 +20,13 @@ Pyta o hasło, więc podajemy swoje hasło na root-a.
 `psql`
 
 * Tworzymy bazę buddy 
-`CREATE DATABASE buddy WITH OWNER = project ENCODING = 'UTF8' TABLESPACE = pg_default LC_COLLATE = 'pl_PL.UTF-8' LC_CTYPE = 'pl_PL.UTF-8' CONNECTION LIMIT = -1 TEMPLATE template0;`
+`CREATE DATABASE buddy_db WITH OWNER = project ENCODING = 'UTF8' TABLESPACE = pg_default LC_COLLATE = 'pl_PL.UTF-8' LC_CTYPE = 'pl_PL.UTF-8' CONNECTION LIMIT = -1 TEMPLATE template0;`
 
 * Tworzymy użytkownika project z hasłem project
 `create user project with password 'project';`
 grant all privileges on database buddy to project;
+
+* możecie zobaczyć swoją utworzoną bazę przez `\list`
 
 * wychodzimy z prompta:
 `\q`
@@ -39,19 +41,11 @@ http://stackoverflow.com/questions/30539154/why-dont-i-have-permission-to-instal
 Paczki które mogą być potrzebne też:
 `sudo apt-get install python-pip python-dev libpq-dev postgresql postgresql-contrib`
 
-3. Przypisanie utworzonej bazy buddy do naszego projektu Django
+3. Przypisanie utworzonej bazy buddy do naszego projektu Django czyli zmieniamy bazę sqlite3 na postgresową. 
 * Wchodzimy w settings/common.py i tam edytujemy słownik DATABASE:
 
-`DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql_psycopg2',
-        'NAME': 'siis_db',
-        'USER': 'project'
-        'PASSWORD': 'project',
-        'HOST': 'localhost',
-        'PORT': '',
-    },
-}`
+http://pastebin.com/RFJH4LVB  w linku jest kod do przeklejenia
+
 
 * Po zapisaniu zmian w pliku settings.py, przeprowadzamy migrację, która utworzy nam tabele w bazie
 ` ./manage.py makemigrations`
