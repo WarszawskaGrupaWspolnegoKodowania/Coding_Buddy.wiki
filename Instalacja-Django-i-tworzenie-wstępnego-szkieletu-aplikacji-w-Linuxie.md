@@ -1,4 +1,4 @@
-
+Intrukcja jest dla Linuxa, w innych systemach będzie trochę inaczej, musicie sami doczytać i wrzucić na wiki, jak ktoś postawi.
 
 **1.Jeśli macie inny system niż Linux, trzeba zainstalować Pythona 3 najpierw**
 http://tutorial.djangogirls.org/pl/python_installation/ 
