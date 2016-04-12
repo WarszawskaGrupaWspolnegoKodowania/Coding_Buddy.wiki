@@ -47,6 +47,7 @@ CREATE DATABASE buddy_db WITH OWNER = project ENCODING = 'UTF8' TABLESPACE = pg_
 </pre>
 
 **Zezwolenia do połączenia do bazy – plik pg_hba.conf**
+
 <pre>
 # Database administrative login by Unix domain socket
 local   all             postgres                                peer
@@ -94,16 +95,17 @@ Interaktywny klient postgreSQL, który umożliwia wydawanie tekstowych poleceń 
 Aby połączyć się do bazy, należy znać nazwę bazy (-d), nazwę lub adres IP maszyny (-h), numer portu TCP (-p), nazwę użytkownika (-U), hasło
 
 <pre> 
-psql –d <database> -U <user> -W #W wymusza pytanie o hasło
+psql –d &lt;database&gt; -U &lt;user&gt; -W #W wymusza pytanie o hasło
 
-psql –h <maszyna> -p <port> -U <user> <baza> # połączenie sieciowe przez TCP/IP; jeśli jakiś argument nie należy do żadnej opcji, to uznawany jest na nazwę bazy danych lub nazwę użytkownika jeśli nazwa bazy została już podana
+psql –h &lt;maszyna&gt; -p &lt;port&gt; -U &lt;user&gt; &lt;baza&gt; # połączenie sieciowe przez TCP/IP; jeśli jakiś argument nie należy do żadnej opcji, to uznawany jest na nazwę bazy danych lub nazwę użytkownika jeśli nazwa bazy została już podana
 </pre>
+
 Na kliencie psql można:
 * listować bazy danych _\l_
-* przełączać połączenia do nowej bzy danych _\c <database>_
+* przełączać połączenia do nowej bzy danych _\c &lt;database&gt;_
 * listować tabele, sekwencje i widoki _\d_
 * listować z dodatkowymi informacjami _\d+_
-* sprawdzać opis tabel _\d <tabela>_
+* sprawdzać opis tabel _\d &lt;tabela&gt;_
 * listować użytkowników i ich role _\du_
 * wykonywać jeszcze raz to samo polecenie _\g_ 
 * wykonywać jeszcze raz to samo polecenie i zapisywać wynik do pliku _\g /tmp/plik_
@@ -118,10 +120,14 @@ Na kliencie psql można:
 
 Zarządzanie uprawnieniami użytkowników odbywa się poprzez role. Rola może być postrzegana jako pojedynczy użytkownik albo grupa użytkowników.
 Rola może być właścicielem obiektów bazy danych i może przypisywać uprawnienia do tych obiektów innym rolom.
+
 * Tworzenie roli
-<pre>create role <rola> with password ‘haslo’; # opcje podawane po with są opcjonalne </pre>
+
+<pre>create role &lt;rola&gt; with password ‘haslo’; # opcje podawane po with są opcjonalne </pre>
+
 * Usuwanie roli
-<pre>drop role <rola>;</pre>
+
+<pre>drop role &lt;rola&gt;;</pre>
 
 **Zarządzanie i uprawnienia** 
 
@@ -134,19 +140,17 @@ Rola może być właścicielem obiektów bazy danych i może przypisywać uprawn
 <pre>drop role &lt;rola&gt;;</pre>
 
 * Tworzenie roli zawierającej inne role
+
 <pre>
 create role &lt;nowa_rola&gt;;
 
 grant sales &lt;nowa_rola&gt; to &lt;rola&gt;;
-
 </pre>
 
 * Odebranie roli danemu użytkownikowi
 
 <pre>
-
-<revoke &lt;rola&gt; from &lt;user&gt;;
-
+revoke &lt;rola&gt; from &lt;user&gt;;
 </pre>
 
 **W postgreSQL można:**
@@ -154,7 +158,41 @@ grant sales &lt;nowa_rola&gt; to &lt;rola&gt;;
 * wykonywać pełne kopie bazy jako plik binarny
 
 <pre>
+sudo su – postgres
 
+pg_dump buddy –f &lt;nazwa pliku&gt;.&lt;rozszerzenie&gt;
+</pre>
+
+* wgrywać plik do bazy
+
+<pre>
+sudo su – postgres
+
+createdb –T template0 &lt;nazwa bazy&gt;
+
+pv &lt;plik dump&gt; | pg_restore –d &lt;nazwa bazy&gt;
+</pre>
+
+* Tworzenie roli zawierającej inne role
+
+<pre>
+create role &lt;nowa_rola&gt;;
+
+grant sales &lt;nowa_rola&gt; to &lt;rola&gt;;
+</pre>
+
+* Odebranie roli danemu użytkownikowi
+
+<pre>
+revoke &lt;rola&gt; from &lt;user&gt;;
+</pre>
+
+**Inne możliwości**
+
+W postgreSQL można:
+* wykonywać pełne kopie bazy jako plik binarny
+
+<pre>
 sudo su – postgres
 
 pg_dump buddy –f &lt;nazwa pliku&gt;.&lt;rozszerzenie&gt;
@@ -164,55 +202,9 @@ pg_dump buddy –f &lt;nazwa pliku&gt;.&lt;rozszerzenie&gt;
 * wgrywać plik do bazy
 
 <pre>
-
 sudo su – postgres
 
 createdb –T template0 &lt;nazwa bazy&gt;
 
-pv <plik dump> | pg_restore –d &lt;nazwa bazy&gt;
-
+pv &lt;plik dump&gt; | pg_restore –d &lt;nazwa bazy&gt;
 </pre>
-
-* Tworzenie roli zawierającej inne role
-
-<pre>
-
-create role <nowa_rola>;
-
-grant sales <nowa_rola> to <rola>;
-
-</pre>
-
-* Odebranie roli danemu użytkownikowi
-
-<pre>
-
-revoke <rola> from <user>;
-
-<pre>
-
-**Inne możliwości**
-
-W postgreSQL można:
-* wykonywać pełne kopie bazy jako plik binarny
-<pre>
-
-sudo su – postgres
-
-pg_dump buddy –f <nazwa pliku>.<rozszerzenie>
-
-</pre>
-
-* wgrywać plik do bazy
-
-<pre>
-
-sudo su – postgres
-
-createdb –T template0 <nazwa bazy>
-
-pv <plik dump> | pg_restore –d <nazwa bazy>
-
-</pre>
-
-
