@@ -1,4 +1,4 @@
-# Uruchamianie Coding_Buddy przy pomocy dockera
+# Uruchamiani przy pomocy dockera
 
 ## Instalacja Dockera
 
