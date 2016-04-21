@@ -1,4 +1,4 @@
-# Uruchamiani przy pomocy dockera
+# Uruchamianie przy pomocy dockera
 
 ## Instalacja Dockera
 
