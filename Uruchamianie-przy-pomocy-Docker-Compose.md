@@ -29,3 +29,4 @@ Jeżeli aplikacja chodzi to możemy podłączyć się do niej przy pomocy docke
     $ docker exec codingbuddy_django_1 python manage.py migrate
     $ docker exec -it codingbuddy_django_1 python manage.py createsuperuser
 
+*UWAGA* - wszystkie polecenia dockera powinny być wykonywane z dockerowej konsoli. Uruchomienie jej odbywa się poprzez uruchomienie programu `Docker Quickstart Terminal`. 
